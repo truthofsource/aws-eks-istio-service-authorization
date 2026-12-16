@@ -1,4 +1,4 @@
-# Zero-Trust Service Networking with Istio
+# Zero-Trust Service Mesh Networking with Istio
 
 [![Zero-Trust Service Networking with Istio](docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
 
