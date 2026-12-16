@@ -55,7 +55,7 @@ Mutual TLS authenticates peers; policy decides which authenticated caller is all
 
 ## Scope and Closeout
 
-The destination was an isolated echo service. The shared Orders application was outside the mesh test.
+The destination was an isolated echo service. The shared application was outside the mesh test.
 
 ## Scaling and Tradeoffs
 
