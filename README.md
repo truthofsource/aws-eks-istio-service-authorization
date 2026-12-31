@@ -1,16 +1,16 @@
-# Zero-Trust Service Networking with Istio and Mutual TLS
+# Zero-Trust Networking on Amazon EKS with Istio and Mutual TLS
 
-[![Zero-Trust Service Networking with Istio](docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
+[![Zero-Trust Networking on Amazon EKS with Istio and Mutual TLS](docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
 
 [View SVG](docs/diagrams/architecture.svg) · [Download PNG](docs/diagrams/architecture.png) · [Edit in draw.io](docs/diagrams/architecture.drawio)
 
 ## The Business Problem
 
-Network reachability alone should not let every pod call a protected service.
+Two services share an EKS cluster, but only one should reach a protected endpoint. The team needs to verify both encrypted communication and the caller’s permission to use that service.
 
 ## What Was Built
 
-EKS namespaces → Istio proxies → AuthorizationPolicy → Proxy telemetry. The diagram follows the implementation and verification sequence.
+Istio proxies used mutual TLS to authenticate clients. An AuthorizationPolicy allowed one Kubernetes service account to call an echo service. Comparing the same request before and after policy rollback isolated the effect of authorization.
 
 ## Tools Used and What They Do
 
@@ -23,17 +23,17 @@ EKS namespaces → Istio proxies → AuthorizationPolicy → Proxy telemetry. Th
 
 ## Step by Step
 
-### Step 1 — Prepare the test
+### Step 1 — Establish encrypted connectivity
 
 Deploy an isolated echo service and two clients with distinct service accounts. Capture a reachable baseline before applying authorization.
 
-### Step 2 — Implement the control
+### Step 2 — Restrict the permitted service account
 
 Enable mutual TLS and allow one workload principal. Exercise identical requests from the allowed and denied clients.
 
-### Step 3 — Verify the outcome
+### Step 3 — Compare authorization before and after rollback
 
-Inspect proxy telemetry for both principals and repeat after changing the test service account. Check which human roles can create workloads using that identity.
+Repeat both client requests and the plaintext probe with the authorization policy removed, then restore it. Compare the proxy counters and verify who can launch pods using the approved service account.
 
 ## Verification Command
 
